@@ -6,7 +6,19 @@ requires-python = ">=3.11,<3.14"
 dependencies = [
     "pydantic>=2.9,<3",
     "pydantic-settings>=2.6,<3",
+    "llama-index-core>=0.12,<0.15",
+    "llama-index-vector-stores-chroma>=0.4,<1",
+    "chromadb>=0.6,<2",
+    "rank-bm25>=0.2.2,<1",
+    "pypdf>=5,<7",
+    "typer>=0.12,<1",
 ]
+
+[project.scripts]
+crw = "contract_review.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
 
 [build-system]
 requires = ["hatchling"]
