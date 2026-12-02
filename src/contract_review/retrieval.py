@@ -3,7 +3,8 @@ from __future__ import annotations
 import hashlib
 import math
 import re
-from typing import Any, Sequence
+from collections.abc import Sequence
+from typing import Any
 
 import chromadb
 from llama_index.core import StorageContext, VectorStoreIndex
@@ -88,7 +89,7 @@ class BM25NodeRetriever(BaseRetriever):
 
         scores = self._bm25.get_scores(query_tokens)
         ranked = sorted(
-            zip(self._nodes, scores),
+            zip(self._nodes, scores, strict=True),
             key=lambda pair: float(pair[1]),
             reverse=True,
         )
@@ -224,4 +225,4 @@ def _node_key(node: Any) -> str:
     section = str(node.metadata.get("section", ""))
     chunk_idx = str(node.metadata.get("chunk_index", ""))
     content = node.get_content() if hasattr(node, "get_content") else str(getattr(node, "text", ""))
-    return hashlib.sha1(f"{section}:{chunk_idx}:{content}".encode("utf-8")).hexdigest()[:16]
+    return hashlib.sha1(f"{section}:{chunk_idx}:{content}".encode()).hexdigest()[:16]

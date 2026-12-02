@@ -159,7 +159,7 @@ def review(
         )
         raise typer.Exit(code=1)
 
-    assessor = build_assessor(cfg, retriever=retriever)
+    assessor = build_assessor(cfg)
     run_id = thread_id or uuid4().hex[:12]
 
     with CheckpointerHandle(cfg.database_url) as saver:
@@ -210,7 +210,7 @@ def approve(
     cfg = _resolve_settings(provider, persist_dir, db_url)
     overrides = _parse_overrides(override)
     retriever = HybridPolicyRetriever(persist_dir=cfg.chroma_persist_dir)
-    assessor = build_assessor(cfg, retriever=retriever)
+    assessor = build_assessor(cfg)
 
     decision = HumanReviewDecision(
         reviewer=reviewer,

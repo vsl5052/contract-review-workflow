@@ -83,7 +83,7 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app_instance: FastAPI):
         policy_retriever = retriever or HybridPolicyRetriever(persist_dir=cfg.chroma_persist_dir)
-        clause_assessor = assessor or build_assessor(cfg, retriever=policy_retriever)
+        clause_assessor = assessor or build_assessor(cfg)
         with CheckpointerHandle(cfg.database_url) as saver:
             app_instance.state.settings = cfg
             app_instance.state.retriever = policy_retriever

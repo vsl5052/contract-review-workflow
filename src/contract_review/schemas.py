@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum
 
 from pydantic import BaseModel, Field, model_validator
@@ -72,4 +72,4 @@ class ContractRiskReport(BaseModel):
     executive_summary: str
     findings: list[ClauseRiskFinding] = Field(default_factory=list)
     requires_human_signoff: bool = True
-    generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    generated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
