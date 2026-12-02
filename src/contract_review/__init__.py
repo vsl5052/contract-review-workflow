@@ -1,5 +1,6 @@
 """Contract review workflow package."""
 
+from contract_review.api import create_app
 from contract_review.checkpointing import CheckpointerHandle
 from contract_review.config import LLMProvider, Settings, get_settings
 from contract_review.graph import (
@@ -61,6 +62,7 @@ __all__ = [
     "build_chat_model",
     "build_policy_lookup_tool",
     "build_review_graph",
+    "create_app",
     "extract_contract_clauses",
     "get_settings",
     "load_document_text",
